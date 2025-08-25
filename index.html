@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>PPKn • iPhone 16 Pro Max Mode</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e0f14;          /* deep slate */
+    --bg-soft:#131521;     /* card */
+    --bg-elev:#0b0c12;     /* app bg */
+    --text:#e9ecf1;        /* primary text */
+    --muted:#a8b0c0;       /* secondary */
+    --brand:#8b5cf6;       /* violet */
+    --brand-2:#22d3ee;     /* cyan */
+    --accent:#c084fc;      /* light violet */
+    --good:#34d399;
+    --warn:#f59e0b;
+    --bad:#ef4444;
+    --glass:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.14);
+    --shadow:0 30px 80px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.35);
+    --radius:44px;         /* device outer radius */
+    --screen-radius:42px;  /* screen radius */
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;}
+  body{
+    margin:0; display:grid; place-items:center; background:radial-gradient(1200px 1200px at 10% 10%, #1a1c29 0%, #0a0b10 60%), #000;
+    color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  }
+  /* ----- iPhone 16 Pro Max Device Frame (sim) ----- */
+  .device{ position:relative; width:min(430px, 92vw); aspect-ratio: 1290/2796; max-height:92vh; border-radius:var(--radius);
+    background:linear-gradient(145deg, #42454e, #1f2127 48%, #0f1116 52%, #2a2d35);
+    padding:14px; box-shadow:var(--shadow); border:1px solid #1e2129;
+  }
+  .bezel{ position:relative; width:100%; height:100%; border-radius:calc(var(--radius) - 8px);
+    background:linear-gradient(180deg, #0b0c12, #0b0c12 60%, #0b0c12);
+    padding:8px; border:1px solid #181a22;
+  }
+  .screen{ position:relative; width:100%; height:100%; border-radius:var(--screen-radius);
+    overflow:hidden; background:radial-gradient(1200px 900px at 80% 0%, #182036, #0e111a 60%), #0e1118; 
+  }
+  /* Side buttons (decoration) */
+  .btn-side{ position:absolute; width:4px; right:-3px; background:#2f3340; border-radius:3px; box-shadow:inset 0 0 0 1px #20232d; }
+  .btn-side.power{ height:70px; top:110px; }
+  .btn-side.vol-up{ height:58px; left:-3px; right:auto; top:120px; }
+  .btn-side.vol-down{ height:58px; left:-3px; right:auto; top:190px; }
+
+  /* Dynamic Island */
+  .island{ position:absolute; top:14px; left:50%; transform:translateX(-50%); width:160px; height:38px; background:#000; border-radius:22px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 10px 25px rgba(0,0,0,.55); }
+
+  /* Status bar */
+  .status{
+    position:absolute; top:10px; left:0; right:0; height:22px; display:flex; align-items:center; justify-content:space-between; padding:0 18px; pointer-events:none;
+    color:#cfd5e5; font-weight:600; font-size:12px; letter-spacing:.2px;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,.6));
+  }
+  .status .icons{ display:flex; gap:8px; align-items:center; }
+  .dot{ width:6px; height:6px; border-radius:50%; background:var(--good); opacity:.9; }
+  .battery{ width:22px; height:10px; border:2px solid #cfd5e5; border-radius:3px; position:relative; }
+  .battery::after{ content:""; position:absolute; right:-4px; top:2px; width:2px; height:6px; background:#cfd5e5; border-radius:1px; }
+  .battery .level{ position:absolute; left:1px; top:1px; bottom:1px; width:70%; background:#cfd5e5; border-radius:1px; }
+
+  /* App container */
+  .app{ position:absolute; inset:0; display:flex; flex-direction:column; }
+
+  /* Top Nav */
+  .nav{
+    margin-top:52px; padding:14px 18px 10px 18px; display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center;
+  }
+  .title{ font-size:18px; font-weight:800; letter-spacing:.3px; }
+  .controls{ display:flex; gap:10px; }
+  .chip{ padding:8px 12px; background:var(--glass); border:1px solid var(--border); border-radius:999px; font-size:12px; cursor:pointer; user-select:none; transition:transform .1s ease, background .2s ease, border-color .2s ease; }
+  .chip:hover{ transform:translateY(-1px); }
+  .chip.active{ background:linear-gradient(135deg, rgba(139,92,246,.35), rgba(34,211,238,.25)); border-color:rgba(139,92,246,.5); }
+
+  /* Search + tools row */
+  .tools{ display:flex; gap:10px; padding:0 18px 10px; }
+  .search{ flex:1; display:flex; align-items:center; gap:8px; background:var(--glass); border:1px solid var(--border); border-radius:14px; padding:10px 12px; }
+  .search input{ flex:1; background:transparent; border:0; outline:0; color:var(--text); font-size:14px; }
+  .btn{ padding:10px 12px; background:var(--glass); border:1px solid var(--border); border-radius:12px; font-size:12px; cursor:pointer; }
+
+  /* Scroll area */
+  .scroll{ flex:1; overflow:auto; padding:4px 18px 24px 18px; scroll-behavior:smooth; }
+  .card{ background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border:1px solid var(--border); border-radius:18px; padding:16px; margin:12px 0; box-shadow: 0 8px 24px rgba(0,0,0,.25) inset; }
+  .h1{ font-family:"Plus Jakarta Sans", Inter, sans-serif; font-size:20px; font-weight:800; margin:0 0 6px 0; letter-spacing:.3px; }
+  .h2{ font-size:15px; font-weight:800; margin:14px 0 6px; color:#d8dcf3; }
+  .p{ color:var(--muted); line-height:1.62; font-size:14px; }
+  .bullet{ margin:8px 0 0 0; padding-left:18px; }
+  .bullet li{ margin:6px 0; }
+
+  /* Tabs */
+  .tabs{ display:flex; gap:8px; padding:6px; background:var(--glass); border:1px solid var(--border); border-radius:14px; width:max-content; }
+  .tab{ padding:8px 12px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
+  .tab.active{ background:rgba(139,92,246,.22); border:1px solid rgba(139,92,246,.45) }
+
+  /* Section anchors index */
+  .index{ display:flex; gap:8px; flex-wrap:wrap; }
+  .index a{ text-decoration:none; color:#e9e2ff; background:rgba(139,92,246,.18); border:1px solid rgba(139,92,246,.4); padding:8px 10px; border-radius:10px; font-size:12px; }
+
+  /* Progress bar */
+  .progress{ position:sticky; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--brand), var(--brand-2)); transform-origin:0 50%; transform:scaleX(0); }
+
+  /* Bottom home indicator */
+  .home-ind{ position:absolute; left:50%; bottom:8px; transform:translateX(-50%); width:140px; height:4px; background:rgba(255,255,255,.6); border-radius:3px; filter:blur(.3px); opacity:.85; }
+
+  /* Floating Quick Actions */
+  .fab{ position:absolute; right:20px; bottom:48px; display:flex; flex-direction:column; gap:10px; }
+  .fab .fbtn{ width:46px; height:46px; display:grid; place-items:center; border-radius:14px; background:linear-gradient(145deg, rgba(139,92,246,.9), rgba(34,211,238,.9)); box-shadow: 0 10px 30px rgba(0,0,0,.45); cursor:pointer; border:1px solid rgba(255,255,255,.3) }
+  .fab .fbtn.alt{ background:linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.06)); border:1px solid var(--border); }
+
+  /* Utility */
+  .kbd{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:rgba(255,255,255,.08); border:1px solid var(--border); padding:.5px 6px; border-radius:6px; font-size:12px; }
+  .note{ font-size:12px; color:#bac1d6; opacity:.9 }
+  .callout{ padding:12px; border-radius:14px; border:1px dashed rgba(255,255,255,.25); background:rgba(139,92,246,.08); }
+
+  /* Responsive scaling on very small screens */
+  @media (max-height:700px){ .device{ transform:scale(.92) } }
+  @media (max-height:620px){ .device{ transform:scale(.86) } }
+</style>
+</head>
+<body>
+  <div class="device" role="img" aria-label="Simulasi bingkai iPhone 16 Pro Max">
+    <div class="btn-side power"></div>
+    <div class="btn-side vol-up"></div>
+    <div class="btn-side vol-down"></div>
+
+    <div class="bezel">
+      <div class="screen" id="screen">
+        <div class="island" aria-hidden="true"></div>
+        <div class="status">
+          <div class="time" id="clock">09:41</div>
+          <div class="icons">
+            <div class="dot" title="Aktif"></div>
+            <div class="dot" style="background:#22d3ee" title="Data"></div>
+            <div class="battery" title="Baterai"><div class="level"></div></div>
+          </div>
+        </div>
+
+        <div class="app" role="application" aria-label="Aplikasi ringkas PPKn">
+          <div class="progress" id="progress"></div>
+
+          <div class="nav">
+            <div class="title">PPKn — Ringkasan Super</div>
+            <div class="controls">
+              <div class="chip" id="themeToggle" title="Toggle tema">🌗</div>
+              <div class="chip" id="fontUp" title="Perbesar teks">A+</div>
+              <div class="chip" id="fontDown" title="Perkecil teks">A−</div>
+            </div>
+          </div>
+
+          <div class="tools">
+            <div class="tabs" role="tablist">
+              <div class="tab active" role="tab" aria-selected="true" data-target="bpupki">BPUPKI</div>
+              <div class="tab" role="tab" aria-selected="false" data-target="ppki">PPKI</div>
+              <div class="tab" role="tab" aria-selected="false" data-target="perumusan">Sidang Perumusan</div>
+              <div class="tab" role="tab" aria-selected="false" data-target="latihan">Latihan</div>
+            </div>
+            <div class="search" role="search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <input id="search" placeholder="Cari keyword (misal: Piagam Jakarta)" aria-label="Cari di materi" />
+            </div>
+            <button class="btn" id="shareBtn" title="Bagikan">Bagikan</button>
+          </div>
+
+          <div class="scroll" id="scroll">
+            <!-- ========== BPUPKI ========= -->
+            <section class="card" id="bpupki" data-tab="bpupki">
+              <h1 class="h1">BPUPKI (Badan Penyelidik Usaha-usaha Persiapan Kemerdekaan Indonesia)</h1>
+              <p class="p">BPUPKI dibentuk oleh Pemerintahan Militer Jepang pada <b>29 April 1945</b> untuk menyelidiki dan merumuskan hal-hal mendasar sebagai bekal persiapan kemerdekaan Indonesia. Keberadaan BPUPKI menjadi jembatan antara keinginan rakyat akan kemerdekaan dan kebutuhan akan dasar negara, bentuk negara, serta rancangan konstitusi.</p>
+
+              <h2 class="h2">Tujuan & Tugas</h2>
+              <ul class="bullet p">
+                <li>Menggali <b>dasar negara</b> Indonesia merdeka.</li>
+                <li>Merumuskan <b>falsafah</b>, arah, dan cita-cita berbangsa (visi kenegaraan).</li>
+                <li>Menyusun <b>rancangan UUD</b> dan lembaga-lembaga negara.</li>
+                <li>Menjaring <b>aspirasi</b> tokoh-tokoh bangsa dari beragam latar.</li>
+              </ul>
+
+              <h2 class="h2">Keanggotaan & Pimpinan</h2>
+              <p class="p">Anggota ± <b>62 orang</b> mewakili berbagai golongan, dipimpin oleh <b>Dr. Radjiman Wedyodiningrat</b> (ketua). Tokoh sentral yang banyak menyampaikan gagasan antara lain: <b>Ir. Soekarno</b>, <b>Drs. Mohammad Hatta</b>, <b>Mr. Muhammad Yamin</b>, <b>Prof. Soepomo</b>, <b>KH. Abdul Kahar Muzakir</b>, dan lain-lain.</p>
+
+              <h2 class="h2">Sidang I (29 Mei – 1 Juni 1945): Dasar Negara</h2>
+              <p class="p">Sidang pertama difokuskan pada perumusan dasar negara. Gagasan penting:</p>
+              <ul class="bullet p">
+                <li><b>M. Yamin</b> mengusulkan lima asas yang menekankan kebangsaan, kemanusiaan, ketuhanan, kerakyatan, dan kesejahteraan sosial.</li>
+                <li><b>Soepomo</b> memaparkan konsep <i>negara integralistik</i> yang menekankan persatuan organik antara negara dan rakyat.</li>
+                <li><b>Soekarno</b> (1 Juni 1945) mengusulkan <b>Pancasila</b>: Kebangsaan, Internasionalisme/Kemanusiaan, Mufakat/Demokrasi, Kesejahteraan Sosial, Ketuhanan Yang Maha Esa. Ia juga memperkenalkan istilah <i>Trisila</i> dan <i>Ekasila</i> (Gotong Royong).</li>
+              </ul>
+
+              <h2 class="h2">Panitia Sembilan & Piagam Jakarta (22 Juni 1945)</h2>
+              <p class="p">Untuk menyatukan rumusan, dibentuk <b>Panitia Sembilan</b> yang menghasilkan <b>Piagam Jakarta</b> ("<i>Jakarta Charter</i>") sebagai Mukadimah berisi 7 kata pada sila pertama: <i>"Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya"</i>. Dokumen ini menjadi kompromi politik penting antara golongan kebangsaan dan Islam.</p>
+
+              <h2 class="h2">Sidang II (10 – 16 Juli 1945): Rancangan UUD</h2>
+              <p class="p">Agenda meliputi bentuk negara (kesatuan), bentuk pemerintahan (republik), wilayah, kewarganegaraan, serta rancangan UUD (termasuk Presiden, DPR, DPA, MA). Rancangan ini menjadi basis kuat bagi UUD 1945.</p>
+
+              <div class="callout p">
+                <b>Signifikansi BPUPKI</b> — Merumuskan fondasi ideologis (Pancasila 1 Juni & Piagam Jakarta), menyusun rancangan UUD, dan memetakan arsitektur kelembagaan negara sebagai fondasi Proklamasi 17 Agustus 1945.
+              </div>
+
+              <div class="index" style="margin-top:10px">
+                <a href="#bpupki-ringkas">Ringkas</a>
+                <a href="#bpupki-tokoh">Tokoh</a>
+                <a href="#bpupki-timeline">Timeline</a>
+              </div>
+
+              <h2 class="h2" id="bpupki-ringkas">Ringkasan Kunci</h2>
+              <ul class="bullet p">
+                <li><b>Waktu:</b> Dibentuk 29 Apr 1945; Sidang I (29 Mei–1 Jun); Panitia 9 (22 Jun); Sidang II (10–16 Jul).</li>
+                <li><b>Produk:</b> Gagasan dasar negara (1 Juni), Piagam Jakarta, Rancangan UUD.</li>
+                <li><b>Peran:</b> Menjadi landasan konseptual bagi kemerdekaan dan konstitusi.</li>
+              </ul>
+
+              <h2 class="h2" id="bpupki-tokoh">Tokoh Penting</h2>
+              <ul class="bullet p">
+                <li>Ketua: Dr. Radjiman Wedyodiningrat</li>
+                <li>Penggagas: Soekarno, Hatta, Yamin, Soepomo, Kahar Muzakir, dkk.</li>
+              </ul>
+
+              <h2 class="h2" id="bpupki-timeline">Timeline</h2>
+              <ul class="bullet p">
+                <li>29 Apr 1945 — BPUPKI dibentuk.</li>
+                <li>29 Mei–1 Jun 1945 — Sidang I (Pancasila 1 Juni).</li>
+                <li>22 Jun 1945 — Piagam Jakarta lahir.</li>
+                <li>10–16 Jul 1945 — Sidang II (Rancangan UUD).</li>
+              </ul>
+            </section>
+
+            <!-- ========== PPKI ========= -->
+            <section class="card" id="ppki" data-tab="ppki" hidden>
+              <h1 class="h1">PPKI (Panitia Persiapan Kemerdekaan Indonesia)</h1>
+              <p class="p">PPKI dibentuk pada <b>7 Agustus 1945</b> menggantikan BPUPKI dengan mandat utama <b>menyelesaikan persiapan teknis kemerdekaan</b> Indonesia: mengesahkan UUD, memilih presiden–wakil presiden, serta membentuk perangkat negara awal.</p>
+
+              <h2 class="h2">Keanggotaan</h2>
+              <p class="p">Awalnya <b>21 orang</b> (kemudian menjadi 27) dengan perwakilan wilayah luas Nusantara. Ketua <b>Ir. Soekarno</b>, Wakil Ketua <b>Drs. Mohammad Hatta</b>.</p>
+
+              <h2 class="h2">Sidang-Sidang Penting</h2>
+              <ul class="bullet p">
+                <li><b>18 Agustus 1945</b>
+                  <ul class="bullet">
+                    <li>Mengesahkan <b>UUD 1945</b> sebagai konstitusi.</li>
+                    <li>Menetapkan <b>Presiden Soekarno</b> dan <b>Wakil Presiden Hatta</b>.</li>
+                    <li>Mengubah sila pertama dengan menghapus “7 kata” Piagam Jakarta demi persatuan nasional.</li>
+                    <li>Membentuk <b>Komite Nasional Indonesia Pusat (KNIP)</b>.</li>
+                  </ul>
+                </li>
+                <li><b>19 Agustus 1945</b>
+                  <ul class="bullet">
+                    <li>Penetapan <b>12 Kementerian</b> (kemudian disesuaikan).</li>
+                    <li>Penetapan <b>pembagian wilayah Indonesia</b> menjadi provinsi.</li>
+                  </ul>
+                </li>
+                <li><b>22 Agustus 1945</b>
+                  <ul class="bullet">
+                    <li>Menetapkan <b>KNIP</b>, <b>partai-partai</b> (kemudian berkembang), dan <b>Badan Keamanan Rakyat (BKR)</b> cikal bakal TNI.</li>
+                  </ul>
+                </li>
+              </ul>
+
+              <div class="callout p">
+                <b>Signifikansi PPKI</b> — Menyempurnakan arsitektur kenegaraan pasca Proklamasi: konstitusi sah, pimpinan negara terpilih, struktur pemerintahan awal, dan langkah konsolidasi kekuatan nasional.
+              </div>
+
+              <h2 class="h2">Perbedaan BPUPKI vs PPKI</h2>
+              <ul class="bullet p">
+                <li><b>Fokus:</b> BPUPKI (perumusan dasar & rancangan), PPKI (penetapan & implementasi awal).</li>
+                <li><b>Produk:</b> BPUPKI (Piagam Jakarta, rancangan UUD); PPKI (UUD 1945 sah, Presiden/Wapres, KNIP, BKR).</li>
+                <li><b>Waktu:</b> BPUPKI (Apr–Jul 1945); PPKI (Ags 1945).</li>
+              </ul>
+
+              <h2 class="h2">Struktur Awal Pemerintahan</h2>
+              <ul class="bullet p">
+                <li>Presiden, Wakil Presiden, KNIP (fungsi legislatif sementara).</li>
+                <li>Kementerian-kementerian dasar untuk menjalankan administrasi negara.</li>
+              </ul>
+            </section>
+
+            <!-- ========== SIDANG PERUMUSAN PANCASILA ========= -->
+            <section class="card" id="perumusan" data-tab="perumusan" hidden>
+              <h1 class="h1">Sidang Perumusan Pancasila</h1>
+              <p class="p">Perumusan Pancasila berlangsung melalui rangkaian gagasan, kompromi, dan keputusan politik strategis pada 1945. Tiga momen kunci: <b>Rumusan 1 Juni 1945 (Soekarno)</b>, <b>Piagam Jakarta 22 Juni 1945 (Panitia Sembilan)</b>, dan <b>Rumusan Final 18 Agustus 1945 (PPKI)</b>.</p>
+
+              <h2 class="h2">Rumusan 1 Juni 1945 (Soekarno)</h2>
+              <ul class="bullet p">
+                <li>Kebangsaan Indonesia</li>
+                <li>Internasionalisme atau Perikemanusiaan</li>
+                <li>Mufakat atau Demokrasi</li>
+                <li>Kesejahteraan Sosial</li>
+                <li>Ketuhanan Yang Maha Esa (berkebudayaan/toleran)</li>
+              </ul>
+              <p class="p">Soekarno juga memperkenalkan <i>Trisila</i> (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan) dan <i>Ekasila</i> (Gotong Royong).</p>
+
+              <h2 class="h2">Piagam Jakarta (22 Juni 1945)</h2>
+              <p class="p">Mukadimah yang memuat 7 kata dalam sila pertama: <i>“Ketuhanan, dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya.”</i> Rumusan ini mencerminkan kompromi antara kelompok nasionalis dan Islam.</p>
+
+              <h2 class="h2">Rumusan 18 Agustus 1945 (PPKI)</h2>
+              <p class="p">Sila pertama diubah menjadi <b>“Ketuhanan Yang Maha Esa”</b> untuk menjamin persatuan bangsa majemuk. Urutan sila-sila juga ditata sesuai yang kita kenal sekarang. Pembukaan UUD 1945 disahkan sebagai landasan konstitusional Pancasila.</p>
+
+              <h2 class="h2">Makna & Nilai Inti</h2>
+              <ul class="bullet p">
+                <li><b>Ketuhanan:</b> Kebebasan beragama, toleransi, anti-diskriminasi.</li>
+                <li><b>Kemanusiaan:</b> Menjunjung HAM, keadaban.</li>
+                <li><b>Persatuan:</b> Nasionalisme inklusif.</li>
+                <li><b>Kerakyatan:</b> Demokrasi permusyawaratan/perwakilan.</li>
+                <li><b>Keadilan Sosial:</b> Pemerataan, anti-ketimpangan, kesejahteraan.</li>
+              </ul>
+
+              <h2 class="h2">Perbandingan Tiga Rumusan</h2>
+              <div class="card" style="background:rgba(34,211,238,.08)">
+                <div class="p"><span class="kbd">1 Juni</span> menekankan <b>gotong royong</b> sebagai ekasila; <span class="kbd">22 Juni</span> memuat <b>7 kata</b>; <span class="kbd">18 Agustus</span> menegaskan <b>inklusivitas</b> demi persatuan.</div>
+              </div>
+
+              <h2 class="h2">Dampak Politik & Sosial</h2>
+              <ul class="bullet p">
+                <li>Melembagakan konsensus dasar bersama di atas kemajemukan.</li>
+                <li>Menjadi rujukan etis yuridis dalam pembentukan kebijakan.</li>
+                <li>Menjadi rambu integrasi di masa konflik dan disrupsi.</li>
+              </ul>
+
+              <h2 class="h2">FAQ Singkat</h2>
+              <ul class="bullet p">
+                <li><b>Mengapa 7 kata dihapus?</b> Untuk menjaga persatuan dan menghindari diskriminasi di negara majemuk.</li>
+                <li><b>Apakah 1 Juni = hari lahir Pancasila?</b> Ya, diperingati sebagai Hari Lahir Pancasila.</li>
+              </ul>
+            </section>
+
+            <!-- ========== LATIHAN ========= -->
+            <section class="card" id="latihan" data-tab="latihan" hidden>
+              <h1 class="h1">Latihan & Refleksi</h1>
+              <h2 class="h2">Pilihan Ganda</h2>
+              <ol class="p" id="mcq">
+                <li>BPUPKI dibentuk pada…
+                  <ol type="A" class="bullet">
+                    <li>1 Juni 1945</li>
+                    <li>22 Juni 1945</li>
+                    <li><b>29 April 1945</b></li>
+                    <li>18 Agustus 1945</li>
+                  </ol>
+                </li>
+                <li>Piagam Jakarta dihasilkan oleh…
+                  <ol type="A" class="bullet">
+                    <li>PPKI</li>
+                    <li><b>Panitia Sembilan</b></li>
+                    <li>KNIP</li>
+                    <li>BKR</li>
+                  </ol>
+                </li>
+                <li>Perubahan sila pertama dilakukan pada sidang…
+                  <ol type="A" class="bullet">
+                    <li>BPUPKI I</li>
+                    <li>BPUPKI II</li>
+                    <li><b>PPKI 18 Agustus 1945</b></li>
+                    <li>Sidang Panitia Kecil Ekonomi</li>
+                  </ol>
+                </li>
+              </ol>
+
+              <h2 class="h2">Esai Singkat</h2>
+              <ul class="bullet p">
+                <li>Jelaskan alasan kompromi politik yang melatarbelakangi perubahan sila pertama!</li>
+                <li>Bandingkan fokus kerja BPUPKI dan PPKI beserta produk yang dihasilkan.</li>
+                <li>Bagaimana Pancasila menjadi rujukan etis dalam kebijakan publik saat ini?</li>
+              </ul>
+
+              <h2 class="h2">Glosarium</h2>
+              <ul class="bullet p">
+                <li><b>Integralistik:</b> Konsep negara sebagai satu kesatuan organis.</li>
+                <li><b>Konsensus:</b> Kesepakatan hasil musyawarah.</li>
+                <li><b>Konstitusi:</b> Hukum dasar negara.</li>
+              </ul>
+            </section>
+
+            <!-- Footer note -->
+            <div class="card" style="margin-bottom:60px">
+              <div class="p note">Mode simulasi iPhone 16 Pro Max: gunakan <span class="kbd">drag</span> untuk scroll, <span class="kbd">tab</span> untuk pindah bagian, dan kontrol di kanan bawah untuk cepat ke atas & salin kutipan. Tampilan responsif mengikuti rasio layar ponsel modern.</div>
+            </div>
+          </div>
+
+          <div class="fab">
+            <div class="fbtn" id="toTop" title="Ke atas">↑</div>
+            <div class="fbtn alt" id="copySel" title="Salin pilihan">⎘</div>
+          </div>
+
+          <div class="home-ind" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ======= Clock =======
+  function updateClock(){
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mm = String(now.getMinutes()).padStart(2,'0');
+    document.getElementById('clock').textContent = `${hh}:${mm}`;
+  }
+  updateClock(); setInterval(updateClock, 10000);
+
+  // ======= Tabs =======
+  const tabs = document.querySelectorAll('.tab');
+  const sections = document.querySelectorAll('section[data-tab]');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x=>{x.classList.remove('active'); x.setAttribute('aria-selected','false');});
+    t.classList.add('active'); t.setAttribute('aria-selected','true');
+    const id = t.dataset.target;
+    sections.forEach(s=>{ s.hidden = s.dataset.tab !== id; });
+    document.getElementById('scroll').scrollTo({top:0, behavior:'smooth'});
+  }));
+
+  // ======= Search (client-side highlight) =======
+  const searchInput = document.getElementById('search');
+  let lastHighlights = [];
+  function clearHighlights(){ lastHighlights.forEach(el=>{ el.outerHTML = el.textContent; }); lastHighlights = []; }
+  function highlight(root, q){
+    if(!q.trim()) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    const re = new RegExp(q, 'gi');
+    let n; const nodes=[];
+    while(n = walker.nextNode()){ if(re.test(n.nodeValue)) nodes.push(n); re.lastIndex=0; }
+    nodes.forEach(node=>{
+      const span = document.createElement('span');
+      span.innerHTML = node.nodeValue.replace(re, m=>`<mark style="background:rgba(139,92,246,.45); color:white; padding:1px 2px; border-radius:4px">${m}</mark>`);
+      const frag = document.createElement('span');
+      frag.replaceChildren();
+      frag.appendChild(span);
+      node.parentNode.replaceChild(frag, node);
+      lastHighlights.push(...frag.querySelectorAll('mark'));
+    });
+  }
+  searchInput.addEventListener('input', () => {
+    clearHighlights();
+    const q = searchInput.value.trim();
+    if(!q) return;
+    highlight(document.getElementById('scroll'), q);
+  });
+
+  // ======= Progress bar =======
+  const scr = document.getElementById('scroll');
+  const prog = document.getElementById('progress');
+  scr.addEventListener('scroll', () => {
+    const max = scr.scrollHeight - scr.clientHeight;
+    const ratio = max > 0 ? scr.scrollTop / max : 0;
+    prog.style.transform = `scaleX(${ratio})`;
+  });
+
+  // ======= Theme & Font size =======
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme !== 'light';
+    if(dark){
+      document.documentElement.style.setProperty('--bg','#f5f7fb');
+      document.documentElement.style.setProperty('--bg-soft','#ffffff');
+      document.documentElement.style.setProperty('--bg-elev','#f7f9ff');
+      document.documentElement.style.setProperty('--text','#0e1116');
+      document.documentElement.style.setProperty('--muted','#475569');
+      document.documentElement.style.setProperty('--glass','rgba(0,0,0,.06)');
+      document.documentElement.style.setProperty('--border','rgba(0,0,0,.14)');
+      document.documentElement.dataset.theme = 'light';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      // Reset to defaults by reloading styles via setting the style tag (simple approach)
+      location.reload();
+    }
+  });
+  let base = 1;
+  document.getElementById('fontUp').onclick = ()=>{ base = Math.min(1.3, base+0.05); document.getElementById('screen').style.fontSize = base+'em'; };
+  document.getElementById('fontDown').onclick = ()=>{ base = Math.max(0.85, base-0.05); document.getElementById('screen').style.fontSize = base+'em'; };
+
+  // ======= Share =======
+  document.getElementById('shareBtn').addEventListener('click', async () => {
+    const data = {title:'PPKn — Mode iPhone', text:'Ringkasan BPUPKI, PPKI, dan Sidang Perumusan Pancasila', url: location.href};
+    if(navigator.share){ try{ await navigator.share(data);}catch(e){} }
+    else { navigator.clipboard.writeText(`${data.title}\n${data.text}\n${data.url}`); alert('Tautan disalin ✔'); }
+  });
+
+  // ======= FAB =======
+  document.getElementById('toTop').onclick = ()=> scr.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('copySel').onclick = ()=>{
+    const sel = getSelection().toString();
+    if(sel){ navigator.clipboard.writeText(sel); alert('Teks tersalin ✔'); }
+    else alert('Pilih teks dulu ya');
+  };
+
+  // Accessibility: keyboard tab switching
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Tab' && e.ctrlKey){ e.preventDefault(); const arr=[...tabs]; const i=arr.findIndex(x=>x.classList.contains('active')); const n=(i+1)%arr.length; arr[n].click(); }
+  });
+</script>
+</body>
+</html>
